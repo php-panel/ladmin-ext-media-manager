@@ -1,9 +1,8 @@
 Media manager for laravel-admin
 ===============================
 
-[![StyleCI](https://styleci.io/repos/98843192/shield?branch=master)](https://styleci.io/repos/98843192)
-[![Packagist](https://img.shields.io/packagist/l/laravel-admin-ext/media-manager.svg?maxAge=2592000)](https://packagist.org/packages/laravel-admin-ext/media-manager)
-[![Total Downloads](https://img.shields.io/packagist/dt/laravel-admin-ext/media-manager.svg?style=flat-square)](https://packagist.org/packages/laravel-admin-ext/media-manager)
+[![Packagist](https://img.shields.io/packagist/l/php-panel/ladmin-ext-media-manager.svg?maxAge=2592000)](https://packagist.org/packages/php-panel/ladmin-ext-media-manager)
+[![Total Downloads](https://img.shields.io/packagist/dt/php-panel/ladmin-ext-media-manager.svg?style=flat-square)](https://packagist.org/packages/php-panel/ladmin-ext-media-manager)
 [![Pull request welcome](https://img.shields.io/badge/pr-welcome-green.svg?style=flat-square)]()
 
 
@@ -18,11 +17,7 @@ Media manager for `local` disk.
 ## Installation
 
 ```shell
-// For laravel-admin 1.x
-composer require laravel-admin-ext/media-manager:1.x -vvv
-
-// For laravel-admin 2.x
-composer require laravel-admin-ext/media-manager:2.x -vvv
+composer require php-panel/ladmin-ext-media-manager -vvv
 
 php artisan admin:import media-manager
 ```

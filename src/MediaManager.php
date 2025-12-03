@@ -1,13 +1,13 @@
 <?php
 
-namespace Encore\Admin\Media;
+namespace Ladmin\Media;
 
-use Encore\Admin\Exception\Handler;
-use Encore\Admin\Extension;
+use Ladmin\Exception\Handler;
+use Ladmin\Extension;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use League\Flysystem\Adapter\Local;
+use League\Flysystem\Local\LocalFilesystemAdapter;
 
 /**
  * Class MediaManager.
@@ -29,7 +29,7 @@ class MediaManager extends Extension
     /**
      * List of allowed extensions.
      *
-     * @var string
+     * @var array
      */
     protected $allowed = [];
 
@@ -70,8 +70,8 @@ class MediaManager extends Extension
 
         $this->storage = Storage::disk($disk);
 
-        if (!$this->storage->getDriver()->getAdapter() instanceof Local) {
-            Handler::error('Error', '[laravel-admin-ext/media-manager] only works for local storage.');
+        if (!$this->storage->getAdapter() instanceof LocalFilesystemAdapter) {
+            Handler::error('Error', '[php-panel/ladmin-ext-media-manager] only works for local storage.');
         }
     }
 
@@ -88,10 +88,10 @@ class MediaManager extends Extension
         $directories = $this->storage->directories($this->path);
 
         return $this->formatDirectories($directories)
-                ->merge($this->formatFiles($files))
-                ->sort(function ($item) {
-                    return $item['name'];
-                })->all();
+            ->merge($this->formatFiles($files))
+            ->sort(function ($item) {
+                return $item['name'];
+            })->all();
     }
 
     /**
@@ -103,7 +103,7 @@ class MediaManager extends Extension
      */
     protected function getFullPath($path)
     {
-        $fullPath = $this->storage->getDriver()->getAdapter()->applyPathPrefix($path);
+        $fullPath = $this->storage->path($path);
         if (strstr($fullPath, '..')) {
             throw new \Exception('Incorrect path');
         }
@@ -143,7 +143,7 @@ class MediaManager extends Extension
     {
         $ext = pathinfo($new, PATHINFO_EXTENSION);
         if ($this->allowed && !in_array($ext, $this->allowed)) {
-            throw new \Exception('File extension '.$ext.' is not allowed');
+            throw new \Exception('File extension ' . $ext . ' is not allowed');
         }
 
         return $this->storage->move($this->path, $new);
@@ -159,7 +159,7 @@ class MediaManager extends Extension
     {
         foreach ($files as $file) {
             if ($this->allowed && !in_array($file->getClientOriginalExtension(), $this->allowed)) {
-                throw new \Exception('File extension '.$file->getClientOriginalExtension().' is not allowed');
+                throw new \Exception('File extension ' . $file->getClientOriginalExtension() . ' is not allowed');
             }
 
             $this->storage->putFileAs($this->path, $file, $file->getClientOriginalName());
@@ -170,7 +170,7 @@ class MediaManager extends Extension
 
     public function newFolder($name)
     {
-        $path = rtrim($this->path, '/').'/'.trim($name, '/');
+        $path = rtrim($this->path, '/') . '/' . trim($name, '/');
 
         return $this->storage->makeDirectory($path);
     }
@@ -230,7 +230,7 @@ class MediaManager extends Extension
                 'preview'   => str_replace('__path__', $dir, $preview),
                 'isDir'     => true,
                 'size'      => '',
-                'link'      => route('media-index', ['path' => '/'.trim($dir, '/'), 'view' => request('view')]),
+                'link'      => route('media-index', ['path' => '/' . trim($dir, '/'), 'view' => request('view')]),
                 'url'       => $this->storage->url($dir),
                 'time'      => $this->getFileChangeTime($dir),
             ];
@@ -250,7 +250,7 @@ class MediaManager extends Extension
         $navigation = [];
 
         foreach ($folders as $folder) {
-            $path = rtrim($path, '/').'/'.$folder;
+            $path = rtrim($path, '/') . '/' . $folder;
 
             $navigation[] = [
                 'name'  => $folder,
@@ -266,7 +266,7 @@ class MediaManager extends Extension
         switch ($this->detectFileType($file)) {
             case 'image':
 
-                if ($this->storage->getDriver()->getConfig()->has('url')) {
+                if (isset($this->storage->getConfig()['url'])) {
                     $url = $this->storage->url($file);
                     $preview = "<span class=\"file-icon has-img\"><img src=\"$url\" alt=\"Attachment\"></span>";
                 } else {
@@ -332,7 +332,7 @@ class MediaManager extends Extension
             $bytes /= 1024;
         }
 
-        return round($bytes, 2).' '.$units[$i];
+        return round($bytes, 2) . ' ' . $units[$i];
     }
 
     public function getFileChangeTime($file)

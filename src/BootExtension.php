@@ -1,8 +1,8 @@
 <?php
 
-namespace Encore\Admin\Media;
+namespace Ladmin\Media;
 
-use Encore\Admin\Admin;
+use Ladmin\Admin;
 
 trait BootExtension
 {

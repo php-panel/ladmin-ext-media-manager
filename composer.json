@@ -1,32 +1,38 @@
 {
-    "name": "laravel-admin-ext/media-manager",
+    "name": "php-panel/ladmin-ext-media-manager",
     "description": "Media manager for laravel",
     "type": "library",
-    "keywords": ["laravel-admin", "media", "manager"],
-    "homepage": "https://github.com/laravel-admin-extensions/media-manager",
+    "keywords": [
+        "laravel-admin",
+        "media",
+        "manager"
+    ],
+    "homepage": "https://github.com/php-panel/ladmin-ext-media-manager",
     "license": "MIT",
     "authors": [
         {
-            "name": "z-song",
-            "email": "zosong@126.com"
+            "name": "leeqvip",
+            "email": "leeqvip@gmail.com"
         }
     ],
     "require": {
-        "php": ">=7.0.0",
-        "encore/laravel-admin": "~1.6"
+        "php": ">=8.2",
+        "laravel/framework": ">=12.0",
+        "php-panel/laravel-admin": ">=3.0",
+        "league/flysystem": "^3.30"
     },
     "require-dev": {
-        "phpunit/phpunit": "~6.0"
+        "phpunit/phpunit": "~11.0"
     },
     "autoload": {
         "psr-4": {
-            "Encore\\Admin\\Media\\": "src/"
+            "Ladmin\\Media\\": "src/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Encore\\Admin\\Media\\MediaServiceProvider"
+                "Ladmin\\Media\\MediaServiceProvider"
             ]
         }
     }
